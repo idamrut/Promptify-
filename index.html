@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="mr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Promptify Pro</title>
+    <link rel="manifest" href="manifest.json">
+    <link rel="icon" type="image/png" href="logo-192.png">
+    <link rel="apple-touch-icon" href="logo.png">
+    <meta name="theme-color" content="#11131f">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        body {
+            background: radial-gradient(circle at top, #1e1b4b 0%, #11131f 55%, #090a10 100%);
+            font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+            overflow-x: hidden;
+            color: #cbd5e1;
+            padding-bottom: 90px;
+        }
+        .glass-card {
+            background: rgba(30, 27, 75, 0.45);
+            backdrop-filter: blur(14px);
+            -webkit-backdrop-filter: blur(14px);
+            border: 1px solid rgba(167, 139, 250, 0.3);
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.5);
+        }
+        .silver-text {
+            background: linear-gradient(180deg, #ffffff 0%, #cbd5e1 60%, #94a3b8 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        /* --- Floating Logo Button --- */
+        .floating-mic-container {
+            position: fixed;
+            bottom: 25px;
+            right: 25px;
+            z-index: 9999;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+        .mic-bubble {
+            width: 70px;
+            height: 70px;
+            border-radius: 50%;
+            box-shadow: 0 6px 30px rgba(139, 92, 246, 0.9);
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+            cursor: pointer;
+            touch-action: manipulation;
+        }
+        .mic-listening {
+            box-shadow: 0 0 40px rgba(244, 63, 94, 0.98);
+            animation: pulseRing 1.2s infinite;
+        }
+        @keyframes pulseRing {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.15); }
+            100% { transform: scale(1); }
+        }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col justify-between select-none">
+
+    <!-- TOP HEADER -->
+    <header class="px-4 pt-4 pb-2 flex items-center justify-between border-b border-purple-500/20">
+        <div class="flex items-center gap-3">
+            <div class="w-11 h-11 rounded-full border border-purple-400/60 shadow-md overflow-hidden flex items-center justify-center bg-purple-950">
+                <img src="logo-192.png" alt="Icon" class="w-full h-full object-cover">
+            </div>
+            <div>
+                <h1 class="text-xl font-bold silver-text leading-tight">Promptify Pro</h1>
+                <span class="text-[11px] text-purple-300 block">Voice AI Engine</span>
+            </div>
+        </div>
+        <div class="flex items-center gap-2">
+            <div id="statusIndicator" class="text-[11px] px-2.5 py-1 rounded-full bg-purple-900/40 border border-purple-500/30 text-purple-200">
+                Ready
+            </div>
+            <button onclick="toggleSettings()" class="p-2 rounded-xl glass-card text-slate-300 hover:text-white active:scale-95 transition" title="API Key Settings">⚙️</button>
+        </div>
+    </header>
+
+    <!-- API KEY MODAL -->
+    <div id="settingsModal" class="hidden fixed inset-0 z-40 bg-black/80 backdrop-blur-md flex items-center justify-center p-4">
+        <div class="glass-card w-full max-w-md rounded-3xl p-6 relative">
+            <div class="flex items-center gap-3 mb-3">
+                <div class="w-12 h-12 rounded-full overflow-hidden border border-purple-400/60 bg-purple-950 flex items-center justify-center">
+                    <img src="logo-192.png" alt="Logo" class="w-full h-full object-cover">
+                </div>
+                <div>
+                    <h2 class="text-lg font-bold silver
